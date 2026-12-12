@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="docs/logo.png" alt="bluesky-dadaist" width="160">
+</p>
+
+<p align="center">
   <a href="https://github.com/ewanc26/bluesky-dadaist/actions/workflows/ci.yml"><img src="https://github.com/ewanc26/bluesky-dadaist/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/ewanc26/bluesky-dadaist/releases/latest"><img src="https://img.shields.io/github/v/release/ewanc26/bluesky-dadaist?sort=semver" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/ewanc26/bluesky-dadaist?label=licence" alt="Licence"></a>
