@@ -74,7 +74,6 @@ int main(int argc, char **argv)
     fprintf(stderr, "[main] service:  %s\n", service);
     fprintf(stderr, "[main] handle:   %s\n", handle);
 
-    /* ---- markov model ---- */
     markov_model model;
     if (!markov_init(&model, DEFAULT_TABLE)) {
         fprintf(stderr, "[main] failed to initialise markov model\n");
@@ -82,7 +81,6 @@ int main(int argc, char **argv)
     }
     srandom((unsigned)time(NULL));
 
-    /* ---- firehose collector (side thread) ---- */
     firehose_collector fc = {0};
     fc.model   = &model;
     fc.service = firehose;
@@ -96,7 +94,6 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    /* ---- bot login ---- */
     dada_bot bot = {0};
     bot.model            = &model;
     bot.handle           = strdup(handle);
@@ -115,7 +112,6 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    /* ---- libuv event loop ---- */
     uv_loop_t *loop = uv_default_loop();
 
     uv_timer_t tick_timer;
@@ -143,7 +139,6 @@ int main(int argc, char **argv)
     fprintf(stderr, "[main] running — Ctrl-C to stop\n");
     uv_run(loop, UV_RUN_DEFAULT);
 
-    /* ---- shutdown ---- */
     fprintf(stderr, "[main] stopping firehose collector\n");
     firehose_collector_stop(&fc);
     pthread_join(firehose_tid, NULL);

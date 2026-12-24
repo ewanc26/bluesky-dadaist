@@ -100,10 +100,6 @@ static void oracle_fortune(wf_agent *agent, markov_model *model, int verbose)
     wf_agent_post_result_free(&out);
 }
 
-/* ------------------------------------------------------------------ */
-/* Public API                                                         */
-/* ------------------------------------------------------------------ */
-
 wf_status dada_bot_login(dada_bot *bot)
 {
     if (!bot)
