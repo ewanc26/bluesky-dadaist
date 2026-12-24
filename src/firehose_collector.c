@@ -121,8 +121,6 @@ static int collect_from_commit(const wf_subscribe_commit *commit,
     return collected;
 }
 
-/* ---- subscribe callbacks ---- */
-
 static void on_event(const wf_subscribe_event *event, void *userdata)
 {
     firehose_collector *fc = (firehose_collector *)userdata;
