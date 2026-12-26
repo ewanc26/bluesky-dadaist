@@ -10,6 +10,7 @@
  */
 
 #include "dada_bot.h"
+#include "post_text.h"
 
 #include <wolfram/agent.h>
 
@@ -50,9 +51,13 @@ static void oracle_reply(wf_agent *agent,
         return;
     }
 
-    char reply[512];
-    snprintf(reply, sizeof(reply),
-             "🔮 The firehose whispers:\n%s", gen);
+    char reply[DADA_POST_CAP];
+    if (!dada_compose_post(reply, sizeof(reply),
+                           "🔮 The firehose whispers:\n", gen)) {
+        if (verbose)
+            fprintf(stderr, "[bot] nothing fits in a post — skipping reply\n");
+        return;
+    }
 
     wf_agent_post_result out = {0};
     wf_status st = wf_agent_reply(agent, reply,
@@ -81,10 +86,16 @@ static void oracle_fortune(wf_agent *agent, markov_model *model, int verbose)
         return;
     }
 
-    char fortune[512];
-    snprintf(fortune, sizeof(fortune),
-             "🔮 Dadaist Oracle — firehose reading #%d:\n%s",
-             (int)time(NULL), gen);
+    char prefix[128];
+    snprintf(prefix, sizeof(prefix),
+             "🔮 Dadaist Oracle — firehose reading #%d:\n", (int)time(NULL));
+
+    char fortune[DADA_POST_CAP];
+    if (!dada_compose_post(fortune, sizeof(fortune), prefix, gen)) {
+        if (verbose)
+            fprintf(stderr, "[bot] nothing fits in a post — skipping fortune\n");
+        return;
+    }
 
     wf_agent_post_result out = {0};
     wf_status st = wf_agent_post(agent, fortune, &out);

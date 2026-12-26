@@ -54,6 +54,7 @@ endif()
 add_executable(bluesky_dadaist
     src/markov.c
     src/firehose_collector.c
+    src/post_text.c
     src/dada_bot.c
     src/main.c
 )
@@ -71,4 +72,12 @@ if(BSKY_DADA_BUILD_TESTS)
     )
     target_link_libraries(test_markov PRIVATE dada_markov Threads::Threads)
     add_test(NAME markov COMMAND test_markov)
+
+    add_executable(test_post_text
+        test/test_post_text.c
+        src/post_text.c
+    )
+    target_include_directories(test_post_text PRIVATE src)
+    target_link_libraries(test_post_text PRIVATE wolfram)
+    add_test(NAME post_text COMMAND test_post_text)
 endif()
